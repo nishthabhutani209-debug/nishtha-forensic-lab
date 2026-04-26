@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishtha's Forensic Lab Explorer</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; font-family: Arial, sans-serif; }
+        #main-site { border: none; width: 100%; height: 100%; position: absolute; }
+
+        /* Floating White Bubble */
+        #chat-bubble {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border: 2px solid #1a73e8;
+        }
+
+        /* Chat Window (White Theme Look) */
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 400px;
+            height: 600px;
+            display: none; 
+            z-index: 9999;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: #ffffff;
+        }
+
+        @media (max-width: 500px) {
+            #chat-window { width: 90%; height: 75%; bottom: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="main-site" src="https://crime-lab-explorer.lovable.app"></iframe>
+
+    <div id="chat-bubble" onclick="toggleChat()">🔍</div>
+
+    <div id="chat-window">
+        <iframe src="https://www.chatbase.co/chatbot-iframe/0QRxdmrGK5i-0ejL-eyN5" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+
+    <script>
+        function toggleChat() {
+            var chat = document.getElementById("chat-window");
+            var bubble = document.getElementById("chat-bubble");
+            if (chat.style.display === "none" || chat.style.display === "") {
+                chat.style.display = "block";
+                bubble.innerHTML = "✖";
+            } else {
+                chat.style.display = "none";
+                bubble.innerHTML = "🔍";
+            }
+        }
+    </script>
+
+</body>
+</html>
